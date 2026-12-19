@@ -1,3 +1,56 @@
 {
-  "dependencies": {}
+  "name": "quaternion2euler",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Convert between quaternions, Euler angles, rotation matrices and axis-angle, with a draggable 3D view.",
+  "keywords": [
+    "quaternion",
+    "euler-angles",
+    "rotation-matrix",
+    "axis-angle",
+    "robotics",
+    "ros",
+    "three.js"
+  ],
+  "homepage": "https://guilyx.github.io/quaternion2euler/",
+  "bugs": {
+    "url": "https://github.com/guilyx/quaternion2euler/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guilyx/quaternion2euler.git"
+  },
+  "license": "MIT",
+  "author": "Erwin Lejeune <erwin.lejeune15@gmail.com> (https://github.com/guilyx)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/three": "^0.170.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^6.0.3",
+    "vite-plugin-singlefile": "^2.1.0",
+    "vitest": "^2.1.8"
+  }
 }

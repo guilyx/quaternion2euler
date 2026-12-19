@@ -1,0 +1,37 @@
+name: Bug report
+description: Something converts wrong, renders wrong, or breaks.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. A shareable link (the URL after you reproduce it) is the most useful thing you can add.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the state
+      description: Copy the page URL. It holds the rotation and convention.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set Euler to intrinsic ZYX in degrees
+        2. Type 0, 90, 0
+        3. ...
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 133 on macOS 15
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, console errors, expected values from another tool.

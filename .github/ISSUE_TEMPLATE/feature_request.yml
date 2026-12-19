@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new representation, export format or improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you'd like
+      description: How it could work. References to papers or other tools help.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
