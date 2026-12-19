@@ -1,12 +1,21 @@
 # quaternion2euler
 
-One rotation, every way of writing it. Edit a quaternion, Euler angles, a rotation
-matrix or an axis-angle and the other three follow, with a 3D view of the body frame
-you can drag.
+One rotation, every way of writing it. Edit a quaternion, Euler angles, a rotation matrix or an
+axis-angle and the other three follow, with a 3D view of the body frame you can drag.
+
+[![ci](https://github.com/guilyx/quaternion2euler/actions/workflows/ci.yml/badge.svg)](https://github.com/guilyx/quaternion2euler/actions/workflows/ci.yml)
+[![pages](https://github.com/guilyx/quaternion2euler/actions/workflows/pages.yml/badge.svg)](https://github.com/guilyx/quaternion2euler/actions/workflows/pages.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-8b95f0?style=flat)](LICENSE)
+[![live demo](https://img.shields.io/badge/demo-live-8b95f0?style=flat)](https://guilyx.github.io/quaternion2euler/)
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.png">
+  <img alt="The converter: a 3D body frame on the left, quaternion, Euler angle and rotation matrix panels on the right" src="docs/screenshot.png">
+</picture>
 
 **Live:** https://guilyx.github.io/quaternion2euler/
 
-## What it does
+## Features
 
 - **Quaternion** in `x y z w` (ROS, SciPy, Eigen `coeffs()`) or `w x y z` order. Non-unit
   input is shown as typed and used normalised; `negate` flips to −q, the same rotation.
@@ -32,26 +41,62 @@ Hamilton quaternions, active rotations: `v' = q v q*`, and `q1 * q2` applies `q2
 columns are the body axes expressed in the world frame. Intrinsic `ABC` with angles `(a, b, c)` is
 the same rotation as extrinsic `CBA` with `(c, b, a)`.
 
-Euler extraction uses the direct quaternion method of Bernardes & Viollet, *Quaternion to Euler
-angles conversion: A direct, general and computationally efficient method*, PLoS ONE 17(11), 2022.
+Euler extraction uses the direct quaternion method of Bernardes & Viollet, _Quaternion to Euler
+angles conversion: A direct, general and computationally efficient method_, PLoS ONE 17(11), 2022.
 It works on the quaternion without an `asin`, so it stays accurate right up to gimbal lock.
 
-## Development
+## Quick start
+
+Prerequisites: Node 22 (pinned in `.nvmrc`).
 
 ```bash
-npm install
-npm run dev          # http://localhost:5173
-npm test             # vitest: round-trips for every convention, gimbal lock, matrix projection
-npm run typecheck
-npm run build        # static site in dist/
-npm run build:single # one self-contained index.html in dist-single/
+git clone https://github.com/guilyx/quaternion2euler
+cd quaternion2euler
+npm ci
+npm run dev        # http://localhost:5173
 ```
 
-Vanilla TypeScript and three.js, built with Vite. The math lives in `src/math/` with no DOM
-dependencies; `src/main.ts` wires the UI and `src/ui/viewport.ts` draws the 3D view.
+## Scripts
 
-Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `master`.
+| Script                 | What it does                                                                            |
+| :--------------------- | :-------------------------------------------------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server                                                               |
+| `npm run build`        | Typecheck, then build the static site into `dist/`                                      |
+| `npm run build:single` | Build one self-contained `index.html` into `dist-single/`                               |
+| `npm run preview`      | Serve the production build locally                                                      |
+| `npm test`             | Run the vitest suite (round-trips for every convention, gimbal lock, matrix projection) |
+| `npm run typecheck`    | Run `tsc --noEmit`                                                                      |
+| `npm run lint`         | Run ESLint                                                                              |
+| `npm run format`       | Format everything with Prettier                                                         |
+| `npm run format:check` | Check formatting without writing                                                        |
+| `npm run check`        | Typecheck, lint, format check and tests: run this before a pull request                 |
+
+## Project structure
+
+```
+src/
+  math/        quaternion, Euler, matrix and axis-angle maths, exports, URL state (no DOM)
+  ui/          three.js viewport
+  main.ts      wires the panels together
+  style.css
+tests/         vitest suites
+docs/          README screenshots
+```
+
+## Deployment
+
+`.github/workflows/pages.yml` builds the site and publishes it to GitHub Pages on every push to
+`master`. The repository's Pages source must be set to "GitHub Actions" (Settings, Pages).
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, commit
+style and the pull request checklist, and the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability privately.
 
 ## License
 
-MIT
+[MIT](LICENSE) © Erwin Lejeune

@@ -15,9 +15,9 @@
   --ax-y: #78c295;
   --ax-z: #6fa8e6;
 
-  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --ease-swift: cubic-bezier(0.645, 0.045, 0.355, 1);
 
   --radius: 10px;
@@ -27,7 +27,7 @@
 
 /* Light: same iris, inverted ground. Accent darkened to keep AA on white. */
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
+  :root:not([data-theme='dark']) {
     --color-bg: #f6f7fa;
     --color-bg-raised: #ffffff;
     --color-bg-inset: #f0f1f5;
@@ -45,7 +45,7 @@
     color-scheme: light;
   }
 }
-:root[data-theme="light"] {
+:root[data-theme='light'] {
   --color-bg: #f6f7fa;
   --color-bg-raised: #ffffff;
   --color-bg-inset: #f0f1f5;
@@ -176,7 +176,9 @@ a:hover {
   color: var(--color-heading);
   font: 500 13px/1 var(--font-sans);
   cursor: pointer;
-  transition: background 0.15s var(--ease-swift), border-color 0.15s var(--ease-swift);
+  transition:
+    background 0.15s var(--ease-swift),
+    border-color 0.15s var(--ease-swift);
 }
 .btn:hover {
   background: var(--color-accent-soft);
@@ -202,18 +204,18 @@ a:hover {
 .i-moon {
   display: none;
 }
-:root[data-theme="light"] .i-sun,
-:root[data-theme="light"] .i-moon {
+:root[data-theme='light'] .i-sun,
+:root[data-theme='light'] .i-moon {
   display: none;
 }
-:root[data-theme="light"] .i-moon {
+:root[data-theme='light'] .i-moon {
   display: block;
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .i-sun {
+  :root:not([data-theme='dark']) .i-sun {
     display: none;
   }
-  :root:not([data-theme="dark"]) .i-moon {
+  :root:not([data-theme='dark']) .i-moon {
     display: block;
   }
 }
@@ -239,7 +241,10 @@ a:hover {
   color: var(--color-muted);
   font: 400 12px/1 var(--font-mono);
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  transition:
+    color 0.15s,
+    border-color 0.15s,
+    background 0.15s;
 }
 .chip:hover {
   color: var(--color-heading);
@@ -268,7 +273,7 @@ a:hover {
 .seg button:hover {
   color: var(--color-heading);
 }
-.seg button[aria-checked="true"] {
+.seg button[aria-checked='true'] {
   background: var(--color-bg-raised);
   color: var(--color-heading);
   box-shadow: inset 0 0 0 1px var(--color-line);
@@ -318,8 +323,7 @@ a:hover {
   position: relative;
   aspect-ratio: 1 / 0.86;
   overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 50% 40%, var(--color-bg-raised), var(--color-bg-inset));
+  background: radial-gradient(120% 90% at 50% 40%, var(--color-bg-raised), var(--color-bg-inset));
 }
 @media (max-width: 979px) {
   .viewport {
@@ -475,8 +479,8 @@ a:hover {
   color: var(--ax-z);
 }
 
-input[type="number"],
-input[type="text"],
+input[type='number'],
+input[type='text'],
 select {
   width: 100%;
   min-width: 0;
@@ -502,15 +506,15 @@ select:focus {
   border-color: var(--color-accent);
   outline: none;
 }
-input[aria-invalid="true"] {
+input[aria-invalid='true'] {
   border-color: var(--color-warn);
 }
-input[type="number"] {
+input[type='number'] {
   -moz-appearance: textfield;
   appearance: textfield;
 }
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
@@ -582,9 +586,12 @@ input::placeholder {
 select {
   appearance: none;
   padding-right: 26px;
-  background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
     linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
-  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 9px) 50%;
   background-size: 5px 5px;
   background-repeat: no-repeat;
   cursor: pointer;
@@ -619,14 +626,14 @@ select {
 .angle-row label b.z {
   color: var(--ax-z);
 }
-.angle-row input[type="number"] {
+.angle-row input[type='number'] {
   text-align: right;
 }
 @media (max-width: 480px) {
   .angle-row {
     grid-template-columns: 74px minmax(0, 1fr);
   }
-  .angle-row input[type="range"] {
+  .angle-row input[type='range'] {
     grid-column: 1 / -1;
   }
 }
@@ -634,7 +641,7 @@ select {
   margin-top: 10px;
 }
 
-input[type="range"] {
+input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -643,17 +650,17 @@ input[type="range"] {
   cursor: pointer;
   margin: 0;
 }
-input[type="range"]::-webkit-slider-runnable-track {
+input[type='range']::-webkit-slider-runnable-track {
   height: 2px;
   background: var(--color-line);
   border-radius: 2px;
 }
-input[type="range"]::-moz-range-track {
+input[type='range']::-moz-range-track {
   height: 2px;
   background: var(--color-line);
   border-radius: 2px;
 }
-input[type="range"]::-webkit-slider-thumb {
+input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 14px;
   height: 14px;
@@ -663,7 +670,7 @@ input[type="range"]::-webkit-slider-thumb {
   border: 3px solid var(--color-bg-raised);
   box-shadow: 0 0 0 1px var(--color-faint);
 }
-input[type="range"]::-moz-range-thumb {
+input[type='range']::-moz-range-thumb {
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -671,7 +678,7 @@ input[type="range"]::-moz-range-thumb {
   border: 3px solid var(--color-bg-raised);
   box-shadow: 0 0 0 1px var(--color-faint);
 }
-input[type="range"]:focus-visible::-webkit-slider-thumb {
+input[type='range']:focus-visible::-webkit-slider-thumb {
   box-shadow: 0 0 0 2px var(--color-accent);
 }
 
@@ -716,7 +723,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb {
 .tabs button:hover {
   color: var(--color-heading);
 }
-.tabs button[aria-selected="true"] {
+.tabs button[aria-selected='true'] {
   color: var(--color-heading);
   border-bottom-color: var(--color-accent);
 }

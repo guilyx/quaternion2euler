@@ -1,19 +1,19 @@
-import { axisQuat, multiply, normalize, type Quat, type Vec3 } from "./quat";
+import { axisQuat, multiply, normalize, type Quat, type Vec3 } from './quat';
 
 /** Axis sequence, e.g. "ZYX". Six Tait–Bryan (all axes differ) + six proper Euler (first = last). */
 export const SEQUENCES = [
-  "XYZ",
-  "XZY",
-  "YXZ",
-  "YZX",
-  "ZXY",
-  "ZYX",
-  "XYX",
-  "XZX",
-  "YXY",
-  "YZY",
-  "ZXZ",
-  "ZYZ",
+  'XYZ',
+  'XZY',
+  'YXZ',
+  'YZX',
+  'ZXY',
+  'ZYX',
+  'XYX',
+  'XZX',
+  'YXY',
+  'YZY',
+  'ZXZ',
+  'ZYZ',
 ] as const;
 export type Sequence = (typeof SEQUENCES)[number];
 
@@ -22,7 +22,7 @@ export type Sequence = (typeof SEQUENCES)[number];
  * extrinsic: rotate about the fixed world axes.
  * Intrinsic ABC with angles (a, b, c) equals extrinsic CBA with angles (c, b, a).
  */
-export type Frame = "intrinsic" | "extrinsic";
+export type Frame = 'intrinsic' | 'extrinsic';
 
 export interface EulerConvention {
   sequence: Sequence;
@@ -42,7 +42,7 @@ export interface EulerResult {
 const AXIS = { X: 0, Y: 1, Z: 2 } as const;
 
 function axes(seq: Sequence): [0 | 1 | 2, 0 | 1 | 2, 0 | 1 | 2] {
-  return [AXIS[seq[0] as "X"], AXIS[seq[1] as "X"], AXIS[seq[2] as "X"]];
+  return [AXIS[seq[0] as 'X'], AXIS[seq[1] as 'X'], AXIS[seq[2] as 'X']];
 }
 
 export function isProper(seq: Sequence): boolean {
@@ -65,7 +65,7 @@ export function fromEuler(angles: Vec3, { sequence, frame }: EulerConvention): Q
   const qb = axisQuat(j, angles[1]);
   const qc = axisQuat(k, angles[2]);
   // intrinsic: R = Ri(a) Rj(b) Rk(c);  extrinsic: R = Rk(c) Rj(b) Ri(a)
-  const q = frame === "intrinsic" ? multiply(multiply(qa, qb), qc) : multiply(multiply(qc, qb), qa);
+  const q = frame === 'intrinsic' ? multiply(multiply(qa, qb), qc) : multiply(multiply(qc, qb), qa);
   return normalize(q);
 }
 
@@ -87,10 +87,10 @@ export function wrap(a: number): number {
 export function toEuler(qIn: Quat, { sequence, frame }: EulerConvention, eps = 1e-9): EulerResult {
   const q = normalize(qIn);
   const comp = [q.x, q.y, q.z];
-  const extrinsic = frame === "extrinsic";
+  const extrinsic = frame === 'extrinsic';
   const [s0, s1, s2] = axes(sequence);
   // The method is written for extrinsic sequences; intrinsic ABC = extrinsic CBA reversed.
-  let i: number = extrinsic ? s0 : s2;
+  const i: number = extrinsic ? s0 : s2;
   const j: number = s1;
   let k: number = extrinsic ? s2 : s0;
 
@@ -146,12 +146,12 @@ export function toEuler(qIn: Quat, { sequence, frame }: EulerConvention, eps = 1
 export function conventionHint({ sequence, frame }: EulerConvention): string | null {
   const key = `${frame}:${sequence}`;
   const hints: Record<string, string> = {
-    "extrinsic:XYZ": "roll, pitch, yaw · ROS tf, URDF rpy",
-    "intrinsic:ZYX": "yaw, pitch, roll · aerospace, same rotation as ROS rpy",
-    "intrinsic:ZYZ": "classic Euler, robot wrists",
-    "intrinsic:ZXZ": "classic Euler, rigid-body mechanics",
-    "intrinsic:XYZ": "Cardan angles, three.js default",
-    "intrinsic:YXZ": "yaw, pitch, roll · y-up engines (Unity, camera rigs)",
+    'extrinsic:XYZ': 'roll, pitch, yaw · ROS tf, URDF rpy',
+    'intrinsic:ZYX': 'yaw, pitch, roll · aerospace, same rotation as ROS rpy',
+    'intrinsic:ZYZ': 'classic Euler, robot wrists',
+    'intrinsic:ZXZ': 'classic Euler, rigid-body mechanics',
+    'intrinsic:XYZ': 'Cardan angles, three.js default',
+    'intrinsic:YXZ': 'yaw, pitch, roll · y-up engines (Unity, camera rigs)',
   };
   return hints[key] ?? null;
 }

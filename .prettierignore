@@ -1,0 +1,7 @@
+dist
+dist-single
+coverage
+node_modules
+package-lock.json
+docs/*.png
+CODE_OF_CONDUCT.md

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from 'vitest';
 import {
   SEQUENCES,
   fromEuler,
@@ -9,11 +9,11 @@ import {
   wrap,
   type EulerConvention,
   type Frame,
-} from "../src/math/euler";
-import { toMatrix, type Mat3 } from "../src/math/matrix";
-import { angularDistance, type Vec3 } from "../src/math/quat";
+} from '../src/math/euler';
+import { toMatrix, type Mat3 } from '../src/math/matrix';
+import { angularDistance, type Vec3 } from '../src/math/quat';
 
-const FRAMES: Frame[] = ["intrinsic", "extrinsic"];
+const FRAMES: Frame[] = ['intrinsic', 'extrinsic'];
 const CONVENTIONS: EulerConvention[] = SEQUENCES.flatMap((sequence) =>
   FRAMES.map((frame) => ({ sequence, frame })),
 );
@@ -23,16 +23,30 @@ const deg = (d: number) => (d * Math.PI) / 180;
 function elementary(axis: string, a: number): number[][] {
   const c = Math.cos(a);
   const s = Math.sin(a);
-  if (axis === "X") return [[1, 0, 0], [0, c, -s], [0, s, c]];
-  if (axis === "Y") return [[c, 0, s], [0, 1, 0], [-s, 0, c]];
-  return [[c, -s, 0], [s, c, 0], [0, 0, 1]];
+  if (axis === 'X')
+    return [
+      [1, 0, 0],
+      [0, c, -s],
+      [0, s, c],
+    ];
+  if (axis === 'Y')
+    return [
+      [c, 0, s],
+      [0, 1, 0],
+      [-s, 0, c],
+    ];
+  return [
+    [c, -s, 0],
+    [s, c, 0],
+    [0, 0, 1],
+  ];
 }
 function mul(a: number[][], b: number[][]): number[][] {
   return a.map((row) => [0, 1, 2].map((j) => row.reduce((acc, v, k) => acc + v * b[k][j], 0)));
 }
 function reference(angles: Vec3, { sequence, frame }: EulerConvention): number[] {
   const [A, B, C] = [0, 1, 2].map((i) => elementary(sequence[i], angles[i]));
-  const m = frame === "intrinsic" ? mul(mul(A, B), C) : mul(mul(C, B), A);
+  const m = frame === 'intrinsic' ? mul(mul(A, B), C) : mul(mul(C, B), A);
   return m.flat();
 }
 function expectMatrixClose(a: Mat3 | number[], b: number[], tol = 1e-9) {
@@ -54,7 +68,7 @@ function sampleAngles(seq: string, gen: Generator<number>): Vec3 {
   return [(r() * 2 - 1) * Math.PI, middle, (r() * 2 - 1) * Math.PI];
 }
 
-describe("fromEuler matches elementary rotation products", () => {
+describe('fromEuler matches elementary rotation products', () => {
   for (const conv of CONVENTIONS) {
     it(`${conv.frame} ${conv.sequence}`, () => {
       const gen = rng(42);
@@ -66,7 +80,7 @@ describe("fromEuler matches elementary rotation products", () => {
   }
 });
 
-describe("toEuler ∘ fromEuler round-trips", () => {
+describe('toEuler ∘ fromEuler round-trips', () => {
   for (const conv of CONVENTIONS) {
     it(`${conv.frame} ${conv.sequence}: recovers the same angles away from gimbal lock`, () => {
       const gen = rng(7);
@@ -94,7 +108,20 @@ describe("toEuler ∘ fromEuler round-trips", () => {
     });
 
     it(`${conv.frame} ${conv.sequence}: same rotation near and at gimbal lock`, () => {
-      const offsets = [0, 1e-12, -1e-12, 1e-9, -1e-9, 1e-7, -1e-7, 1e-5, -1e-5, 1e-3, -1e-3, deg(0.5)];
+      const offsets = [
+        0,
+        1e-12,
+        -1e-12,
+        1e-9,
+        -1e-9,
+        1e-7,
+        -1e-7,
+        1e-5,
+        -1e-5,
+        1e-3,
+        -1e-3,
+        deg(0.5),
+      ];
       for (const sing of singularities(conv.sequence)) {
         for (const off of offsets) {
           for (const [a, c] of [
@@ -125,24 +152,24 @@ describe("toEuler ∘ fromEuler round-trips", () => {
   }
 });
 
-describe("named conventions", () => {
-  it("ROS rpy (extrinsic XYZ) equals intrinsic ZYX with the angles reversed", () => {
+describe('named conventions', () => {
+  it('ROS rpy (extrinsic XYZ) equals intrinsic ZYX with the angles reversed', () => {
     const rpy: Vec3 = [deg(10), deg(20), deg(30)];
-    const a = fromEuler(rpy, { sequence: "XYZ", frame: "extrinsic" });
-    const b = fromEuler([rpy[2], rpy[1], rpy[0]], { sequence: "ZYX", frame: "intrinsic" });
+    const a = fromEuler(rpy, { sequence: 'XYZ', frame: 'extrinsic' });
+    const b = fromEuler([rpy[2], rpy[1], rpy[0]], { sequence: 'ZYX', frame: 'intrinsic' });
     expect(angularDistance(a, b)).toBeLessThan(1e-12);
   });
 
-  it("yaw of 90° in ROS rpy turns x into y", () => {
-    const m = toMatrix(fromEuler([0, 0, deg(90)], { sequence: "XYZ", frame: "extrinsic" }));
+  it('yaw of 90° in ROS rpy turns x into y', () => {
+    const m = toMatrix(fromEuler([0, 0, deg(90)], { sequence: 'XYZ', frame: 'extrinsic' }));
     // first column = where the body x axis points
     expectMatrixClose([m[0], m[3], m[6], 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0]);
   });
 
-  it("matches a known value from the old converter (q = [x,y,z,w] = [0.1, 0.2, 0.3, 0.927])", () => {
+  it('matches a known value from the old converter (q = [x,y,z,w] = [0.1, 0.2, 0.3, 0.927])', () => {
     // Previous app used the ROS rpy formulas; keep their answers.
     const q = { w: 0.927, x: 0.1, y: 0.2, z: 0.3 };
-    const { angles } = toEuler(q, { sequence: "XYZ", frame: "extrinsic" });
+    const { angles } = toEuler(q, { sequence: 'XYZ', frame: 'extrinsic' });
     const n = Math.hypot(0.1, 0.2, 0.3, 0.927);
     const [x, y, z, w] = [0.1, 0.2, 0.3, 0.927].map((v) => v / n);
     const roll = Math.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y));
@@ -154,11 +181,11 @@ describe("named conventions", () => {
   });
 });
 
-describe("gimbalMargin", () => {
-  it("is zero on the singularity and grows away from it", () => {
-    expect(gimbalMargin("XYZ", Math.PI / 2)).toBeCloseTo(0);
-    expect(gimbalMargin("XYZ", 0)).toBeCloseTo(Math.PI / 2);
-    expect(gimbalMargin("ZYZ", 0)).toBeCloseTo(0);
-    expect(gimbalMargin("ZYZ", Math.PI / 2)).toBeCloseTo(Math.PI / 2);
+describe('gimbalMargin', () => {
+  it('is zero on the singularity and grows away from it', () => {
+    expect(gimbalMargin('XYZ', Math.PI / 2)).toBeCloseTo(0);
+    expect(gimbalMargin('XYZ', 0)).toBeCloseTo(Math.PI / 2);
+    expect(gimbalMargin('ZYZ', 0)).toBeCloseTo(0);
+    expect(gimbalMargin('ZYZ', Math.PI / 2)).toBeCloseTo(Math.PI / 2);
   });
 });

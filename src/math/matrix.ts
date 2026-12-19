@@ -1,4 +1,4 @@
-import { canonical, normalize, type Quat } from "./quat";
+import { canonical, normalize, type Quat } from './quat';
 
 /** Row-major 3×3: [m00, m01, m02, m10, ..., m22]. Columns are the body axes in world coordinates. */
 export type Mat3 = [number, number, number, number, number, number, number, number, number];
@@ -6,9 +6,15 @@ export type Mat3 = [number, number, number, number, number, number, number, numb
 export function toMatrix(qIn: Quat): Mat3 {
   const { w, x, y, z } = normalize(qIn);
   return [
-    1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y),
-    2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x),
-    2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y),
+    1 - 2 * (y * y + z * z),
+    2 * (x * y - w * z),
+    2 * (x * z + w * y),
+    2 * (x * y + w * z),
+    1 - 2 * (x * x + z * z),
+    2 * (y * z - w * x),
+    2 * (x * z - w * y),
+    2 * (y * z + w * x),
+    1 - 2 * (x * x + y * y),
   ];
 }
 

@@ -1,4 +1,4 @@
-import { normalize, type Quat, type Vec3 } from "./quat";
+import { normalize, type Quat, type Vec3 } from './quat';
 
 export interface AxisAngle {
   /** Unit axis. */

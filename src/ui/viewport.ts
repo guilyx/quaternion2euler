@@ -1,5 +1,5 @@
-import * as THREE from "three";
-import { axisQuat, multiply, normalize, type Quat } from "../math/quat";
+import * as THREE from 'three';
+import { axisQuat, multiply, normalize, type Quat } from '../math/quat';
 
 export interface Viewport {
   setQuaternion(q: Quat): void;
@@ -7,22 +7,24 @@ export interface Viewport {
 }
 
 function css(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888";
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
 }
 
 /** A text label that always faces the camera. */
 function label(text: string): THREE.Sprite {
-  const c = document.createElement("canvas");
+  const c = document.createElement('canvas');
   c.width = c.height = 64;
-  const ctx = c.getContext("2d")!;
+  const ctx = c.getContext('2d')!;
   ctx.font = "500 40px 'JetBrains Mono', ui-monospace, monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillStyle = "#fff";
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff';
   ctx.fillText(text, 32, 34);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  const s = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }),
+  );
   s.scale.set(0.26, 0.26, 1);
   return s;
 }
@@ -70,7 +72,10 @@ export function createViewport(
     [0, 1.55, 0],
     [0, 0, 1.55],
   ].map((p) => {
-    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(...p)]);
+    const geo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(),
+      new THREE.Vector3(...p),
+    ]);
     return new THREE.Line(geo, worldLine);
   });
   world.add(...worldAxes);
@@ -86,7 +91,12 @@ export function createViewport(
 
   // ---- body: a flat plate with a nose on +x, plus its own axes
   const body = new THREE.Group();
-  const plateMat = new THREE.MeshStandardMaterial({ roughness: 0.65, metalness: 0.05, transparent: true, opacity: 0.92 });
+  const plateMat = new THREE.MeshStandardMaterial({
+    roughness: 0.65,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.92,
+  });
   const plateGeo = new THREE.BoxGeometry(1.15, 0.72, 0.16);
   const plate = new THREE.Mesh(plateGeo, plateMat);
   const nose = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.36, 4), plateMat);
@@ -102,7 +112,7 @@ export function createViewport(
 
   const axisMats = [0, 1, 2].map(() => new THREE.MeshStandardMaterial({ roughness: 0.4 }));
   const dirs = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
-  const labels = ["x", "y", "z"].map(label);
+  const labels = ['x', 'y', 'z'].map(label);
   dirs.forEach((d, i) => {
     body.add(arrow(d, 1.35, 0.022, axisMats[i]));
     labels[i].position.copy(d.clone().multiplyScalar(1.55));
@@ -120,16 +130,18 @@ export function createViewport(
   };
 
   function refreshTheme() {
-    const [cx, cy, cz] = ["--ax-x", "--ax-y", "--ax-z"].map(css);
+    const [cx, cy, cz] = ['--ax-x', '--ax-y', '--ax-z'].map(css);
     [cx, cy, cz].forEach((c, i) => {
       axisMats[i].color.set(c);
       (labels[i].material as THREE.SpriteMaterial).color.set(c);
     });
-    const light = document.documentElement.style.colorScheme === "light" || getComputedStyle(document.documentElement).colorScheme === "light";
-    plateMat.color.set(light ? "#d9dce6" : "#3a3f52");
-    edgeMat.color.set(css("--color-accent"));
-    worldLine.color.set(css("--color-faint"));
-    ringMat.color.set(css("--color-line"));
+    const light =
+      document.documentElement.style.colorScheme === 'light' ||
+      getComputedStyle(document.documentElement).colorScheme === 'light';
+    plateMat.color.set(light ? '#d9dce6' : '#3a3f52');
+    edgeMat.color.set(css('--color-accent'));
+    worldLine.color.set(css('--color-faint'));
+    ringMat.color.set(css('--color-line'));
     schedule();
   }
 
@@ -164,11 +176,11 @@ export function createViewport(
     return new THREE.Vector3(x, y, z).normalize().applyQuaternion(camera.quaternion);
   };
   let last: THREE.Vector3 | null = null;
-  canvas.addEventListener("pointerdown", (e) => {
+  canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture(e.pointerId);
     last = toSphere(e.clientX, e.clientY);
   });
-  canvas.addEventListener("pointermove", (e) => {
+  canvas.addEventListener('pointermove', (e) => {
     if (!last) return;
     const next = toSphere(e.clientX, e.clientY);
     const d = new THREE.Quaternion().setFromUnitVectors(last, next);
@@ -188,11 +200,11 @@ export function createViewport(
   const end = () => {
     last = null;
   };
-  canvas.addEventListener("pointerup", end);
-  canvas.addEventListener("pointercancel", end);
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
 
   // ---- keyboard: world-axis nudges
-  canvas.addEventListener("keydown", (e) => {
+  canvas.addEventListener('keydown', (e) => {
     const step = ((e.shiftKey ? 1 : 5) * Math.PI) / 180;
     const map: Record<string, [0 | 1 | 2, number]> = {
       ArrowLeft: [2, step],
