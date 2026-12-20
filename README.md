@@ -15,6 +15,12 @@ axis-angle and the other three follow, with a 3D view of the body frame you can 
 
 **Live:** https://guilyx.github.io/quaternion2euler/
 
+## Learn from this project
+
+3D rotation representations, Euler conventions and gimbal lock, with the math behind each
+conversion. [docs/LEARNING.md](docs/LEARNING.md) has flashcards, the matching interview problems
+and exercises.
+
 ## Features
 
 - **Quaternion** in `x y z w` (ROS, SciPy, Eigen `coeffs()`) or `w x y z` order. Non-unit
